@@ -1,0 +1,11 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+server:
+  port: ${SERVER_PORT:8080}
+cms:
+  cors:
+    allowed-origins: ${CMS_CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  storage:
+    location: ${CMS_STORAGE_LOCATION:/data/cms-storage}

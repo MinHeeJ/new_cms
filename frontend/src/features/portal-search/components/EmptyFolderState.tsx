@@ -1,0 +1,1 @@
+export function EmptyFolderState(){return <div className="card"><div className="card-body table-empty"><strong>표시할 게시 문서가 없습니다.</strong><p className="help">이 폴더에 게시된 문서가 생기면 tree와 검색 결과에 표시됩니다.</p></div></div>}

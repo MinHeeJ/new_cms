@@ -1,0 +1,1 @@
+export function MarkdownPreview(){return <article className="markdown card"><div className="card-header"><strong>Preview</strong><span className="badge neutral">sanitized</span></div><div className="card-body"><h1>배포 절차</h1><ul><li>변경 승인 확인</li><li>백업 수행</li><li>배포 후 health 확인</li></ul></div></article>}

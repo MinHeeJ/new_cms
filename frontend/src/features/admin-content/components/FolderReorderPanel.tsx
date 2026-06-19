@@ -1,0 +1,1 @@
+export function FolderReorderPanel(){return <div className="card"><div className="card-header"><strong>순서 변경 상태</strong><span className="badge info">드래그 가능</span></div><div className="card-body"><p className="subtitle">동일 계층 폴더 순서를 저장합니다. 저장 전에는 포털 노출 순서가 바뀌지 않습니다.</p></div></div>}
