@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cms}
+      POSTGRES_USER: ${POSTGRES_USER:-cms}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cms_local_password}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ../../database/schema:/docker-entrypoint-initdb.d/schema:ro
+    ports:
+      - "5432:5432"
+  backend:
+    build:
+      context: ../../backend
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      CMS_CORS_ALLOWED_ORIGINS: ${CMS_CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+      CMS_STORAGE_LOCATION: ${CMS_STORAGE_LOCATION:-/data/cms-storage}
+    volumes:
+      - cms-storage:/data/cms-storage
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+  frontend:
+    build:
+      context: ../../frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8080
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+volumes:
+  postgres-data:
+  cms-storage:

@@ -1,0 +1,10 @@
+CREATE INDEX IF NOT EXISTS idx_folders_parent_order ON folders(parent_id, display_order);
+CREATE INDEX IF NOT EXISTS idx_documents_folder_order ON documents(folder_id, display_order);
+CREATE INDEX IF NOT EXISTS idx_documents_status_folder ON documents(status, folder_id);
+CREATE INDEX IF NOT EXISTS idx_documents_search ON documents USING gin(to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(markdown_body,'')));
+CREATE INDEX IF NOT EXISTS idx_attachments_document_status ON attachments(document_id, status);
+CREATE INDEX IF NOT EXISTS idx_audit_target_created ON audit_logs(target_type, target_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_backup_started_status ON backup_records(started_at DESC, status);
+CREATE INDEX IF NOT EXISTS idx_migration_started_status ON migration_records(started_at DESC, status);
+CREATE INDEX IF NOT EXISTS idx_project_schedules_status_end ON project_schedules(status, end_date);
+CREATE INDEX IF NOT EXISTS idx_risk_status_due_severity ON risk_issues(status, due_date, severity);

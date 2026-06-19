@@ -1,0 +1,1 @@
+export function MarkdownEditor(){return <div><div className="card-subtitle mb-2">Markdown source</div><textarea className="input" rows={14} defaultValue={'# 배포 절차\n\n- 변경 승인 확인\n- 백업 수행\n- 배포 후 health 확인'} aria-label="마크다운 원문" /></div>}

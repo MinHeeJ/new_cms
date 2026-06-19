@@ -1,0 +1,2 @@
+import { ChevronDown, Folder } from 'lucide-react';
+export function PortalTree(){return <aside className="card"><div className="card-header"><div><h2 className="card-title">문서 분류</h2><p className="card-subtitle">root와 펼친 node만 lazy loading합니다.</p></div></div><div className="card-body stack"><a className="nav-link active" href="#"><ChevronDown size={14}/><Folder size={16}/>운영 매뉴얼</a><a className="nav-link" href="#"><Folder size={16}/>사용자 가이드</a><div className="card-subtitle">빈 폴더는 선택 시 별도 empty state로 안내됩니다.</div></div></aside>}

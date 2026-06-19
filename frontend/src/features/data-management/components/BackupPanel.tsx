@@ -1,0 +1,3 @@
+import { ConfirmModal } from '../../../shared/components/ConfirmModal';
+import { StatusBadge } from '../../../shared/components/StatusBadge';
+export function BackupPanel(){return <div className="card"><div className="card-header"><div><h2 className="card-title">수동 백업</h2><p className="card-subtitle">데이터베이스와 파일 저장소 범위를 기록합니다.</p></div><button className="btn primary">백업 실행</button></div><div className="card-body stack"><div className="metric-row"><span>최근 백업</span><StatusBadge status="SUCCESS" /></div><ConfirmModal title="백업 실행" description="백업 중에는 복구 요청과 이관 작업을 시작하지 않는 것이 좋습니다." /></div></div>}

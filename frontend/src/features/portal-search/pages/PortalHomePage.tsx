@@ -1,0 +1,2 @@
+import { PortalLayout } from '../../../app/layout/PortalLayout'; import { PortalBreadcrumb } from '../components/PortalBreadcrumb'; import { PortalTree } from '../components/PortalTree'; import { SearchResults } from '../components/SearchResults'; import { DocumentViewer } from '../components/DocumentViewer';
+export function PortalHomePage(){return <PortalLayout><main className="portal-layout"><PortalTree /><section className="portal-content"><PortalBreadcrumb /><SearchResults /><DocumentViewer /></section></main></PortalLayout>}

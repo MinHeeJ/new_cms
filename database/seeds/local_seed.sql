@@ -1,0 +1,15 @@
+INSERT INTO folders(id, parent_id, name, active, display_order) VALUES ('00000000-0000-0000-0000-000000000101', null, '운영 매뉴얼', true, 1) ON CONFLICT DO NOTHING;
+INSERT INTO folders(id, parent_id, name, active, display_order) VALUES ('00000000-0000-0000-0000-000000000102', null, '비활성 보관함', false, 2) ON CONFLICT DO NOTHING;
+INSERT INTO documents(id, folder_id, title, markdown_body, published_title, published_body, status, display_order) VALUES ('00000000-0000-0000-0000-000000000201','00000000-0000-0000-0000-000000000101','운영 배포 가이드','# 운영 배포 가이드','운영 배포 가이드','# 운영 배포 가이드','PUBLISHED',1) ON CONFLICT DO NOTHING;
+INSERT INTO documents(id, folder_id, title, markdown_body, status, display_order) VALUES ('00000000-0000-0000-0000-000000000202','00000000-0000-0000-0000-000000000101','비공개 초안','초안','DRAFT',2) ON CONFLICT DO NOTHING;
+INSERT INTO attachments(id, document_id, original_filename, storage_key, content_type, extension, file_size, status) VALUES ('00000000-0000-0000-0000-000000000301','00000000-0000-0000-0000-000000000201','CMS_운영절차.pdf','local/000301.pdf','application/pdf','pdf',262144,'ACTIVE') ON CONFLICT DO NOTHING;
+INSERT INTO deployment_records(source_commit, build_number, artifact_version, environment, test_result, deployment_status, approved_by, rollback_available) VALUES ('local','build-001','0.1.0','local','PASSED','READY','operator',true);
+INSERT INTO software_components(name, version, license, usage_scope, distribution_allowed, review_status) VALUES ('React','latest','MIT','frontend UI',true,'APPROVED');
+INSERT INTO backup_records(operation_type, status, target_scope, requested_by, consistency_result) VALUES ('MANUAL_BACKUP','SUCCESS','{"database":true,"files":true}'::jsonb,'operator','PASSED');
+INSERT INTO migration_records(source_name, source_format, target_type, total_count, success_count, failed_count, duplicate_count, status, created_by) VALUES ('legacy-md','markdown','Document',13,12,0,1,'SUCCESS','operator');
+INSERT INTO project_schedules(phase, task_name, start_date, end_date, owner_id, progress_rate, status) VALUES ('구축','CMS MVP 구현','2026-06-18','2026-07-18','pm',20,'IN_PROGRESS');
+INSERT INTO requirement_traces(requirement_id, source, title, scope_type, status) VALUES ('FR-001','RFP','검색·렌더링','IN_SCOPE','APPROVED');
+INSERT INTO project_members(name, organization, role, responsibility, start_date, end_date, allocation_rate, change_approval_status) VALUES ('홍길동','수행사','PM','프로젝트 총괄','2026-06-18','2026-07-18',100,'NOT_REQUIRED');
+INSERT INTO risk_issues(title, type, cause, impact, severity, owner_id, due_date, status) VALUES ('운영 환경 미확정','RISK','발주기관 환경 확정 대기','배포 일정 영향','MEDIUM','pm','2026-07-01','OPEN');
+INSERT INTO deliverables(name, type, version, status, due_date, owner_id) VALUES ('요구사항 추적표','문서','0.1','SUBMITTED','2026-06-30','pm');
+INSERT INTO change_requests(target_type, target_id, reason, requester_id, expected_effect, impact_analysis, approval_status) VALUES ('REQUIREMENT','FR-001','검색 범위 조정','reviewer','운영 비용 절감','{"schedule":"none"}'::jsonb,'SUBMITTED');
